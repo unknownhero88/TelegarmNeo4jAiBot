@@ -1,0 +1,35 @@
+server:
+  port: ${PORT:8080} # Binds cleanly to cloud server environment ports
+
+spring:
+  application:
+    name: telegram-ai-assistant
+
+  # Dynamic Live Neo4j Cluster Configuration
+  neo4j:
+    uri: ${NEO4J_URI}
+    authentication:
+      username: ${NEO4J_USERNAME}
+      password: ${NEO4J_PASSWORD}
+
+  # Scalable Groq Inference Configuration
+  ai:
+    openai:
+      base-url: https://api.groq.com/openai
+      api-key: ${GROQ_API_KEY}
+      chat:
+        options:
+          model: llama-3.1-8b-instant
+
+# Live Webhook Bot Configuration
+telegram:
+  bot:
+    username: ${TELEGRAM_BOT_USERNAME}
+    token: ${TELEGRAM_BOT_TOKEN}
+
+bot:
+  settings:
+    history-limit: 15 # Slightly larger historical footprint for production contexts
+    rate-limit:
+      tokens: 30
+      duration-minutes: 1
